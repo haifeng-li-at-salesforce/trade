@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E*TRADE Sandbox</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>E*TRADE Sandbox</h1>
+      <button id="logout-btn" class="btn btn-outline" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Auth View -->
+    <section id="auth-view">
+      <div class="card auth-card">
+        <h2>Connect to E*TRADE</h2>
+        <p>Link your E*TRADE sandbox account to view portfolios, balances, and orders.</p>
+        <button id="connect-btn" class="btn btn-primary">Connect to E*TRADE</button>
+      </div>
+
+      <div id="verifier-step" class="card auth-card" style="display:none;">
+        <h2>Authorize Access</h2>
+        <p>1. Click the link below to authorize on E*TRADE:</p>
+        <a id="authorize-link" href="#" target="_blank" class="btn btn-secondary">Open E*TRADE Authorization</a>
+        <p>2. Copy the verifier code from E*TRADE and paste it below:</p>
+        <div class="verifier-input-group">
+          <input type="text" id="verifier-input" placeholder="Enter verifier code" />
+          <button id="verify-btn" class="btn btn-primary">Verify</button>
+        </div>
+        <p id="auth-error" class="error-text" style="display:none;"></p>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" style="display:none;">
+      <div class="card">
+        <h2>Accounts</h2>
+        <div id="accounts-list" class="accounts-grid"></div>
+      </div>
+
+      <div id="balance-section" class="card" style="display:none;">
+        <h2>Balance</h2>
+        <div id="balance-content" class="metrics-grid"></div>
+      </div>
+
+      <div id="portfolio-section" class="card" style="display:none;">
+        <h2>Portfolio</h2>
+        <div class="table-wrapper">
+          <table id="portfolio-table">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Quantity</th>
+                <th>Last Price</th>
+                <th>Market Value</th>
+                <th>Gain/Loss</th>
+                <th>Gain %</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="orders-section" class="card" style="display:none;">
+        <h2>Recent Orders</h2>
+        <div class="table-wrapper">
+          <table id="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Type</th>
+                <th>Symbol</th>
+                <th>Action</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
